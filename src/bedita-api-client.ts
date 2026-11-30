@@ -448,7 +448,7 @@ export class BEditaApiClient {
   public async upload(file: File|Blob, type: UploadResourceType, name?: string, config?: BEditaClientRequestConfig): Promise<BEditaClientResponse> {
     name = encodeURIComponent(name || (file instanceof File ? file.name : null) || Date.now());
     config = { ...{ headers: {} }, ...config };
-    config.headers ={ ...config.headers, 'Content-Type': file.type };
+    config.headers = { ...config.headers, 'Content-Type': file.type };
 
     return await this.post(`/${type}/upload/${name}`, await file.arrayBuffer(), config);
   }
